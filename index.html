@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Opposite Letter Master Tool</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+  text-align:center;
+}
+
+/* HEADER */
+.header{
+  padding:20px;
+  background:#f59e0b;
+  font-size:24px;
+  font-weight:bold;
+}
+
+/* PAGE */
+.page{
+  display:none;
+  padding:20px;
+}
+
+.active{
+  display:block;
+}
+
+/* CARD */
+.card{
+  background:#111827;
+  padding:30px;
+  border-radius:12px;
+  margin:20px auto;
+  width:90%;
+}
+
+/* THEORY LIST */
+.list{
+  text-align:left;
+  line-height:2;
+  font-size:18px;
+}
+
+/* PRACTICE */
+.letter{
+  font-size:40px;
+  margin-bottom:20px;
+}
+
+input{
+  padding:10px;
+  border-radius:6px;
+  border:none;
+  width:80px;
+  text-align:center;
+  font-size:20px;
+}
+
+button{
+  margin:10px;
+  padding:10px 25px;
+  border:none;
+  border-radius:6px;
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#1d4ed8;
+}
+
+.correct{color:#22c55e;}
+.wrong{color:#ef4444;}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+OPPOSITE LETTER MASTER TOOL
+</div>
+
+<!-- PAGE 1 THEORY -->
+<div id="page1" class="page active">
+
+<div class="card">
+<h2>🔥 Opposite Letter Trick (A ↔ Z)</h2>
+
+<div class="list">
+A ↔ Z<br>
+B ↔ Y (Bye)<br>
+C ↔ X (Six)<br>
+D ↔ W (Dew)<br>
+E ↔ V (Evening)<br>
+F ↔ U (Four)<br>
+G ↔ T (G.T Road)<br>
+H ↔ S (High School)<br>
+I ↔ R (Indian Railway)<br>
+J ↔ Q (Jungle Queen)<br>
+K ↔ P (Kanpur)<br>
+L ↔ O (Love)<br>
+M ↔ N (Man)<br>
+</div>
+
+<br>
+
+<h3>⚡ Shortcut Trick:</h3>
+<p>Opposite Letter = 27 - Position</p>
+<p>(A=1 → Z=26, 1+26=27)</p>
+
+<button onclick="startPractice()">Start Practice 🚀</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 PRACTICE -->
+<div id="page2" class="page">
+
+<div class="card">
+
+<div class="letter" id="question"></div>
+
+<input id="answer" placeholder="Enter">
+
+<br>
+
+<button onclick="check()">Submit</button>
+<button onclick="nextQ()">Next</button>
+
+<div id="result"></div>
+<div id="score"></div>
+
+</div>
+
+</div>
+
+<script>
+
+// PAGE SWITCH
+function startPractice(){
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+
+// PRACTICE LOGIC
+let letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+let current = "";
+let correctCount = 0;
+let total = 0;
+
+function getOpposite(ch){
+  return String.fromCharCode(155 - ch.charCodeAt(0));
+}
+
+function nextQ(){
+  current = letters[Math.floor(Math.random()*letters.length)];
+  document.getElementById("question").innerHTML = current + " → ?";
+  document.getElementById("answer").value = "";
+  document.getElementById("result").innerHTML = "";
+}
+
+function check(){
+
+  let user = document.getElementById("answer").value.toUpperCase();
+  let correct = getOpposite(current);
+
+  total++;
+
+  if(user === correct){
+    correctCount++;
+    document.getElementById("result").innerHTML =
+      `<span class="correct">✔ Correct</span>`;
+  }else{
+    document.getElementById("result").innerHTML =
+      `<span class="wrong">❌ Wrong</span><br>
+      Correct: ${correct}<br>
+      ${current} ↔ ${correct}`;
+  }
+
+  document.getElementById("score").innerHTML =
+    `Score: ${correctCount} / ${total}`;
+}
+
+// first question ready
+nextQ();
+
+</script>
+
+</body>
+</html>
